@@ -1,8 +1,8 @@
-# Daily Report Master Prompt V2.0 (검토용 — 미적용)
+# Daily Report Master Prompt V2.1 (검토용 — 미적용)
 
 > **상태: 승인 대기.** 이 문서는 현재 운영 중인 Routine 프롬프트(V1)를 대체하기 위한
 > 제안본입니다. 사용자 승인 전까지 `trig_01Aj92b9QiCwQgWE8T7M7zhr`에 적용하지 않습니다.
-> 작성 2026-12-10. Round 2 ChatGPT 반론 반영.
+> 작성 2026-12-10. Round 2·Round 3 ChatGPT 반론 반영 (V2.1).
 
 ## V1 대비 변경 요약
 
@@ -80,9 +80,12 @@ Net Arbitrage = CFR(목적지) − FOB(출발지) − Freight − Other Transact
 품질 규격 / 평가 시점 / Loading·Delivery Window / Parcel Size / 금융비용·보험 /
 평가 기관(기관이 다르면 바스켓이 다르다).
 
-> 예: Platts는 2025-01부로 FOB Korea 톨루엔 방법론을 변경하고 CFR China·
-> CFR SE Asia 평가를 중단했다. 같은 "CFR SE Asia 톨루엔"이라도 출처가 다르면
-> 같은 숫자가 아니다.
+> 예: Platts는 2025-01-02 공지로 FOB Korea 톨루엔 방법론을 변경하고 일부 평가를
+> 중단했다. **중단 대상은 공지 본문 기준 CFR China·FOB Southeast Asia**
+> (ChatGPT 원문 확인). 공지 URL 슬러그에는 `cfr-se-asia`가 남아 있어 초기 제안과
+> 최종 공지가 달랐던 것으로 보인다 — **본문(최종)을 따른다.** Claude는 `spglobal.com`
+> 접속 차단으로 본문을 직접 확인하지 못했다.
+> 요점: 같은 이름의 평가라도 **기관·시점에 따라 바스켓이 다르다.**
 
 ### 8-3. 대상 화물 — 파슬 시장만
 
@@ -140,7 +143,8 @@ FACT → [연결고리가 독립적으로 관측되는가?] → 다음 단계
 
 ## [CALL] — 검증 가능한 방향 판정
 
-회차당 **최대 2개**, 없으면 생략. 반드시 이 형식.
+**작성 의무 없음.** 충분한 관측 근거가 있을 때만, 회차당 최대 2개. **전망이 없는 날도 정상 레포트다.**
+Gross Spread 하나만으로 [CALL]을 걸지 않는다(V2.0 샘플의 톨루엔 CALL은 근거 부족으로 철회).
 
 ```
 [CALL] 대상 / 방향 / 기준기간 / 비교대상 / 정량 판정기준
@@ -174,13 +178,63 @@ FACT → [연결고리가 독립적으로 관측되는가?] → 다음 단계
 | Korea–South China 5kt | AAVCB00 | Daily |
 | Korea–Taiwan 2–3kt | AAVBU00 | Daily |
 | Korea–Taiwan 5kt | AAVBZ00 | Daily |
-| Korea–India 2–3kt | AAVBX00 | Daily |
+| Korea–India 2–3kt | AAVBX00 | Daily — **2–3kt 전용. 5kt 항차에 적용 금지** |
 | Korea–USG 10–12kt | AAVBY00 | Daily |
 | Korea–USG 5kt | AARJS00 | Weekly |
 | USG–Korea 10–12kt | AAVCC00 | Daily |
 | Intra NE Asia 5kt | AARJR00 | Weekly |
 
-출처: Platts *Specifications Guide — Global Freight* (2026-09 갱신), Liquid Chemicals 표.
-`spglobal.com`은 현재 세션 네트워크에서 차단되어 **원문 PDF를 직접 열지 못했다.**
-AAVCA00(Korea–East China 5kt, daily, US$/mt, companion AAVCA03)은 2차 출처로 확인했다.
-나머지 코드는 **ChatGPT 제시값이며 원문 대조 미완료**다.
+출처: Platts *Specifications Guide — Global Freight* (2026-09 갱신) p.94 Liquid Chemicals 표.
+
+| 검증 상태 | 내용 |
+|---|---|
+| ChatGPT | p.94 원문에서 **10개 코드 전부 존재 확인** (Round 3) |
+| Claude | `spglobal.com` 접속 차단으로 원문 미열람. AAVCA00만 2차 출처로 독립 확인 |
+
+**벤치마크 사용 조건** — Parcel Size / Load·Discharge Port / Laycan / Tank Material /
+Cargo Compatibility / 운임 조건(WS·lumpsum·$/mt)이 **모두 비교 가능할 때만** ARB BOARD에
+쓴다. 크기가 다른 벤치마크(예: 2–3kt 코드를 5kt 항차에)로 대체하지 않는다.
+
+
+---
+
+## Round 3 추가 규칙 (V2.1)
+
+### R3-1. 지표 신선도 · 유효기간
+
+| 지표 | 발표 주기 | Daily Signal 유효기간 | 초과 시 |
+|---|---|---|---|
+| PortWatch 초크포인트 | 일 (3~10일 지연) | 기준일 + 10일 | 기준일 표기 유지, 지연 사실 명시 |
+| 두바이유 · 원/달러 | 영업일 | 직전 영업일 | 휴장 시 직전 영업일 종가 |
+| 벙커 VLSFO | 영업일 | 3영업일 | `—` |
+| 화물가격 (켐로커스 등) | 주 1회 내외 | **평가일 + 7일** | **참고 데이터로 분리** |
+| ACP 배정 슬롯 | 수시 고시 | 다음 고시까지 | 고시일 표기 |
+| ODFIX · Odfjell TCE | **분기** | 다음 분기 발표까지 | 아래 참조 |
+
+- **유효기간을 넘긴 값은 신규 시장 신호처럼 제시하지 않는다.** ARB BOARD·운임표에서 빼고,
+  필요하면 하단 "참고 데이터(평가일 명시)"로만 둔다.
+  (사례: 12/10 레포트의 가성소다 11/6 가격은 34일 경과 — Daily Signal 부적합)
+- **분기 지표는 매일 반복 게재하지 않는다.** 발표 직후 1회 + 주 1회(월요일) 참고 게재로 줄인다.
+  지표 밴드의 해당 칸은 일상적으로 다른 일간 지표에 양보한다.
+
+### R3-2. 헤드라인 선정
+
+- **새로 도입된 블록(ARB BOARD 등)이라는 이유로 헤드라인이 되지 않는다.**
+- 헤드라인은 "한국 중심 용선 실무자에게 커버기간 중 가장 중요한 **신규 시장 변화**"를
+  독립적으로 판단해 고른다. 지속 상태·지표 갱신·형식 변경은 헤드라인 후보가 아니다.
+
+### R3-3. 데이터 검증 세칙
+
+| 항목 | 규칙 |
+|---|---|
+| PortWatch | **전체(`n_total`)와 탱커(`n_tanker`)를 항상 구분 표기.** 탱커도 전 선종(원유·CPP·케미컬·가스) 합산임을 인지 |
+| P&I 보험료 | **개별 Club 발표**와 **업계 전체 경향(IG 갱신 평균)**을 구분. 어느 쪽인지 원문으로 확인 못 하면 "보도 기준"으로 한정 |
+| M&A | **협상 / 계약(SPA) 체결 / 오프테이크 계약 변경**을 구분. 협상 단계 뉴스에서 판매·선적 주체 변경을 단정하지 않음 |
+| 가성소다 | **농도(32%/50%/flake)와 DMT(Dry Metric Ton) 기준** 여부를 확인. 단위가 다른 FOB/CFR로 스프레드를 계산하지 않음 |
+| 원문 URL | **모든 중요 뉴스에 실제 원문 URL.** 홈 주소·검색결과 페이지·리디렉터 금지 |
+
+### R3-4. 출력 형식 — 2분 핵심판 + 필요시 상세
+
+- 기본은 **2분 핵심판**(헤드라인 · 한눈에 · 지표 · 해석 · 체크포인트).
+- 상세 분석(ARB BOARD 전체 표, 운임표 근거)은 내용이 있을 때만 하단에 붙인다.
+- **중요한 신규 정보가 없으면 짧게 끝낸다.**
