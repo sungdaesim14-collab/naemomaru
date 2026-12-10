@@ -23,9 +23,10 @@ ChatGPT 또는 제3자가 **독립적으로 검증**할 수 있도록 최근 발
 
 ## 2. 지표 시계열
 
-`briefs/indicators.csv` — 20열. 매 회차 1행.
-현재 결손: **2026-11-04 ~ 12-06** (루틴 세션에 레포가 없어 git 적립이 실패한 구간).
-해당 구간 값은 각 회차 메일 본문 맨 끝 `#DATA` 줄에 전부 남아 있어 복원 가능합니다.
+`briefs/indicators.csv` — 32열(V2.2 스키마). 매 회차 1행.
+**2026-12-10 결손 복구 완료** — 11/04~12/06 33일치를 발신함 원본 메일의 `#DATA`
+줄에서 복원(10/15~12/10 57행, 결번 없음). 메일에 없던 값(커버 기간, 대한해협,
+조회 시각, 10/15~11/03 발송 시각)은 **공란**으로 두었습니다. 열 설명은 `briefs/README.md`.
 
 ## 3. 편집 규칙 변경 이력
 
@@ -38,14 +39,24 @@ ChatGPT 또는 제3자가 **독립적으로 검증**할 수 있도록 최근 발
 매 회차 메일의 **플레인 텍스트 본문 맨 끝**에 아래 형식 한 줄이 들어갑니다.
 HTML 본문에는 없으므로 수신자에게는 보이지 않습니다.
 
+V1 (~12/10):
 ```
 #DATA YYYY-MM-DD|hormuz_tanker_7d=|hormuz_total_7d=|hormuz_asof=|panama_acp=|
 panama_pw_7d=|panama_asof=|chem1=|chem2=|sing_vlsfo=|busan_vlsfo=|bunker_asof=|
 dubai=|dubai_asof=|krw=|krw_asof=
 ```
+V2.2 (12/11~) — `pv`, ACP 고시일, 대한해협, 출처, 실행·조회 시각, 사건 추가:
+```
+#DATA YYYY-MM-DD|pv=2.2|hormuz_tanker_7d=|hormuz_total_7d=|hormuz_asof=|
+panama_acp=|panama_acp_asof=|panama_pw_7d=|panama_asof=|korea_tanker_7d=|
+korea_total_7d=|korea_asof=|chem1=|chem2=|sing_vlsfo=|busan_vlsfo=|bunker_asof=|
+dubai=|dubai_asof=|krw=|krw_asof=|src=|run_start_kst=|retrieved_kst=|incident=
+```
+발송 시각은 `#DATA`에 넣지 않습니다(Gmail 발신 기록이 정본). 수신은 발신 측에서
+확인할 수 없으므로 기본값 `미확인`.
 
-레포 접근이 실패해도 이 줄에서 시계열을 복원할 수 있습니다(실제로 10/22~11/03
-13일치를 이 방식으로 전량 복구했습니다).
+레포 접근이 실패해도 이 줄에서 시계열을 복원할 수 있습니다(10/22~11/03 13일치,
+11/04~12/06 33일치를 이 방식으로 전량 복구했습니다).
 
 ## 5. 전달 방법
 

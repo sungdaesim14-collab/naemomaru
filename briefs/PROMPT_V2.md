@@ -1,7 +1,7 @@
-# Daily Report Master Prompt V2.1 (검토용 — 미적용)
+# Daily Report Master Prompt V2.1 (검토 이력 — 대체됨)
 
-> **상태: 승인 대기.** 이 문서는 현재 운영 중인 Routine 프롬프트(V1)를 대체하기 위한
-> 제안본입니다. 사용자 승인 전까지 `trig_01Aj92b9QiCwQgWE8T7M7zhr`에 적용하지 않습니다.
+> **상태: V2.2로 대체됨 (2026-12-10).** 실행 원본은 `briefs/MASTER_PROMPT.md`(V2.2)입니다.
+> 이 문서는 Round 2·3 검토 과정의 기록으로만 보존합니다. 내용이 충돌하면 V2.2가 우선합니다.
 > 작성 2026-12-10. Round 2·Round 3 ChatGPT 반론 반영 (V2.1).
 
 ## V1 대비 변경 요약

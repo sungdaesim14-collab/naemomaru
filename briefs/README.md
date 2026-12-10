@@ -106,14 +106,26 @@ SK지오센트릭, S-Oil, GS칼텍스, H&L Advanced, 효성, 코오롱, 태광
 | 열 | 내용 |
 |---|---|
 | `brief_date` | 발행일 (YYYY-MM-DD) |
-| `cover` | 커버 기간 |
-| `hormuz_tanker_7d` / `hormuz_total_7d` / `hormuz_asof` | PortWatch 탱커·전체 7일 이동평균과 기준일 |
-| `panama_acp` / `panama_pw_7d` / `panama_asof` | ACP 배정 슬롯 / PortWatch 실제 통항 7일평균 (※ 두 값을 직접 비교하지 않음) |
-| `chem1_label` / `chem1_value` | 케미컬 고정석 1 (ODFIX·Clarksons) — 라벨을 반드시 같이 적어 혼용 방지 |
-| `chem2_label` / `chem2_value` | 케미컬 고정석 2 (극동발 파슬 벤치마크) |
+| `cover` | 커버 기간 (11/04~12/06 복원분은 메일 #DATA에 없어 공란) |
+| `hormuz_tanker_7d` / `hormuz_total_7d` / `hormuz_asof` | PortWatch 호르무즈 탱커·전체 7일평균과 데이터 기준일 |
+| `panama_acp` / `panama_acp_asof` | ACP 배정 슬롯과 고시일 (V2.2부터) |
+| `panama_pw_7d` / `panama_asof` | PortWatch 파나마 실제 통항 7일평균과 기준일 (※ ACP와 직접 비교 금지) |
+| `korea_tanker_7d` / `korea_total_7d` / `korea_asof` | PortWatch 대한해협 탱커·전체 7일평균과 기준일 — **보조 지표**, V2.2(12/11)부터. 이전 행은 메일에 없어 공란 |
+| `chem1_label` / `chem1_value` / `chem2_label` / `chem2_value` | 케미컬 지표 — 라벨을 반드시 같이 적어 혼용 방지 |
+| `sing_vlsfo` / `busan_vlsfo` / `bunker_asof` | 싱가포르·부산 VLSFO $/t과 기준일 |
 | `dubai_usd_bbl` / `dubai_asof` | 오피넷 두바이유 $/Bbl과 기준일 |
 | `krw_usd` / `krw_asof` | 원/달러 종가와 기준일 |
+| `src` | 지표값 출처 키 (`;` 구분, V2.2부터) |
+| `run_start_kst` / `retrieved_kst` | 루틴 실행 시작 시각 / 지표 조회 시각 (V2.2부터) |
+| `sent_kst` | Gmail 발신 기록상 발송 시각 |
+| `receipt` | 수신 여부 — 확인 수단이 없으면 `미확인`. 사용자 보고가 있을 때만 `수신`/`미수신` |
+| `prompt_version` | 그 회차를 만든 프롬프트 버전 (V1 / V2.2 …) — 전후 비교용 |
+| `row_origin` | 행 출처 (CSV 원본 / #DATA 복원(발신함) / 수동 작성 / 루틴 적립) |
+| `incident` | 축소판 발행·소스 실패·루틴 중단 등 |
 | `note` | 소스·기준 변경 등 특이사항 |
+
+**날짜 구분**: 발행일(`brief_date`) · 데이터 기준일(`*_asof`) · 조회 시각(`retrieved_kst`) ·
+발송 시각(`sent_kst`) · 수신(`receipt`)은 서로 다른 값이다. 섞지 않는다.
 
 **빈 칸은 빈 칸으로 둔다.** 추정치나 0으로 채우지 않는다 — 공백 자체가
 데이터 확보 과제를 가리키는 신호다(케미컬 고정석 2칸이 그 예).
