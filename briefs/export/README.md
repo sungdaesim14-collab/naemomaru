@@ -23,7 +23,7 @@ ChatGPT 또는 제3자가 **독립적으로 검증**할 수 있도록 최근 발
 
 ## 2. 지표 시계열
 
-`briefs/indicators.csv` — 32열(V2.2 스키마). 매 회차 1행.
+`briefs/indicators.csv` — 37열(V2.2.2 스키마). 매 회차 1행.
 **2026-12-10 결손 복구 완료** — 11/04~12/06 33일치를 발신함 원본 메일의 `#DATA`
 줄에서 복원(10/15~12/10 57행, 결번 없음). 메일에 없던 값(커버 기간, 대한해협,
 조회 시각, 10/15~11/03 발송 시각)은 **공란**으로 두었습니다. 열 설명은 `briefs/README.md`.
@@ -52,6 +52,8 @@ panama_acp=|panama_acp_asof=|panama_pw_7d=|panama_asof=|korea_tanker_7d=|
 korea_total_7d=|korea_asof=|chem1=|chem2=|sing_vlsfo=|busan_vlsfo=|bunker_asof=|
 dubai=|dubai_asof=|krw=|krw_asof=|src=|run_start_kst=|retrieved_kst=|incident=
 ```
+V2.2.2 (12/12~) — `korea_asof` 뒤에 `krport_ulsan_7d|krport_daesan_7d|krport_gwangyang_7d|krport_yeosu_7d|krport_asof` 추가, `pv=2.2.2`.
+
 발송 시각은 `#DATA`에 넣지 않습니다(Gmail 발신 기록이 정본). 수신은 발신 측에서
 확인할 수 없으므로 기본값 `미확인`.
 

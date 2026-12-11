@@ -110,7 +110,8 @@ SK지오센트릭, S-Oil, GS칼텍스, H&L Advanced, 효성, 코오롱, 태광
 | `hormuz_tanker_7d` / `hormuz_total_7d` / `hormuz_asof` | PortWatch 호르무즈 탱커·전체 7일평균과 데이터 기준일 |
 | `panama_acp` / `panama_acp_asof` | ACP 배정 슬롯과 고시일 (V2.2부터) |
 | `panama_pw_7d` / `panama_asof` | PortWatch 파나마 실제 통항 7일평균과 기준일 (※ ACP와 직접 비교 금지) |
-| `korea_tanker_7d` / `korea_total_7d` / `korea_asof` | PortWatch 대한해협 탱커·전체 7일평균과 기준일 — **보조 지표**, V2.2(12/11)부터. 이전 행은 메일에 없어 공란 |
+| `korea_tanker_7d` / `korea_total_7d` / `korea_asof` | PortWatch 대한해협 탱커·전체 7일평균과 기준일 — **보조 모니터링**(V2.2.2부터 고정 게재 제외, 조건부 게재), V2.2(12/11)부터. 이전 행은 메일에 없어 공란 |
+| `krport_ulsan_7d` / `krport_daesan_7d` / `krport_gwangyang_7d` / `krport_yeosu_7d` / `krport_asof` | PortWatch 항만 탱커 입항 7일평균(**전 선종**, 케미컬 전용 아님) — 지표 ③, V2.2.2(12/12)부터 |
 | `chem1_label` / `chem1_value` / `chem2_label` / `chem2_value` | 케미컬 지표 — 라벨을 반드시 같이 적어 혼용 방지 |
 | `sing_vlsfo` / `busan_vlsfo` / `bunker_asof` | 싱가포르·부산 VLSFO $/t과 기준일 |
 | `dubai_usd_bbl` / `dubai_asof` | 오피넷 두바이유 $/Bbl과 기준일 |
